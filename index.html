@@ -11,15 +11,15 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
   <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#121315">
 
   <title>Daily Summary</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/newstyles.css?v=ch8s01">
+  <link rel="stylesheet" href="css/newstyles.css?v=ch8s01c">
 
   <!-- ganalytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CR6MYH3TPR"></script>
@@ -31,9 +31,9 @@
     gtag('config', 'G-CR6MYH3TPR');
   </script>
 
-  <script src="js/calc.min.js?v=ch8s01"></script>
-  <script src="js/xptable.min.js?v=ch8s01"></script>
-  <script src="js/xp.min.js?v=ch8s01"></script>
+  <script src="js/calc.min.js?v=ch8s01c"></script>
+  <script src="js/xptable.min.js?v=ch8s01c"></script>
+  <script src="js/xp.min.js?v=ch8s01c"></script>
 
 </head>
 <body>
@@ -82,7 +82,7 @@
           <div class="card-copy">
             <div class="card-goal">
               <div class="card-kicker">Battle Pass</div>
-              <div class="card-title">60 Levels</div>
+              <div class="card-title">100 Levels</div>
             </div>
 
             <div class="card-status">
@@ -92,7 +92,7 @@
           </div>
 
           <div class="card-media">
-            <img class="rewardImage" src="img/lvl100.jpg" alt="Level 60 Reward">
+            <img class="rewardImage" src="img/lvl100.jpg" alt="Level 100 Reward">
           </div>
         </section>
 
@@ -100,7 +100,7 @@
           <div class="card-copy">
             <div class="card-goal">
               <div class="card-kicker">Bonus Rewards</div>
-              <div class="card-title">80 Levels</div>
+              <div class="card-title">200 Levels</div>
             </div>
 
             <div class="card-status">
@@ -110,7 +110,7 @@
           </div>
 
           <div class="card-media">
-            <img class="rewardImage" src="img/200reward-unknown.jpg" alt="Level 80 Reward">
+            <img class="rewardImage" src="img/200reward-unknown.jpg" alt="Level 200 Reward">
           </div>
         </section>
       </div>
@@ -118,9 +118,57 @@
   </div>
 </section>
 
+<div class="home-grid">
+  <section class="content-panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Leveling pace</h2>
+      <p class="panel-intro">The level to be at each day to finish both reward tracks on time.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table id="daysPreviewTable" class="xp-table">
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Battle Pass</th>
+            <th scope="col">Bonus Rewards</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <a class="inline-link panel-link" href="daily.html">See the full pace table</a>
+  </section>
+
+  <section class="content-panel">
+    <div class="panel-header">
+      <h2 class="panel-title">XP calculator</h2>
+      <p class="panel-intro">Work out how much XP a day you need to reach a target level.</p>
+    </div>
+
+    <form class="calc-prompt" action="calculator.html" method="get">
+      <div class="custom-form-row">
+        <div class="custom-form-group">
+          <label for="homeCurrentLevel">Current Level:</label>
+          <input type="number" id="homeCurrentLevel" name="currentLevel" min="1" max="1000" value="1" required>
+        </div>
+
+        <div class="custom-form-group">
+          <label for="homeDesiredLevel">Desired Level:</label>
+          <input type="number" id="homeDesiredLevel" name="desiredLevel" min="1" max="1000" value="200" required>
+        </div>
+      </div>
+
+      <button type="submit" class="button-primary">Continue to calculator</button>
+    </form>
+  </section>
+</div>
+
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     updateSummary();
+    populateDaysPreview(2);
   });
 </script>
 
